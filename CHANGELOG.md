@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.0](https://github.com/LindemannRock/craft-formie-paragraph-field/compare/v3.6.0...v4.0.0) - 2026-12-12
+
+
+### Added
+
+* **fields:** support existing paragraphs on Formie 4 ([7e655a1](https://github.com/LindemannRock/craft-formie-paragraph-field/commit/7e655a1afc6d2d9807ceef0659e07b1a317ce36c))
+
 ## [3.6.0](https://github.com/LindemannRock/craft-formie-paragraph-field/compare/v3.5.2...v3.6.0) - 2026-10-13
 
 
