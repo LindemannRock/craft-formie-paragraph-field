@@ -138,7 +138,11 @@ SH);
         );
         $process->run();
 
-        $vendorRoot = (string)realpath(dirname($this->packageRoot(), 2) . '/vendor');
+        $workspace = dirname($this->packageRoot(), 2);
+        $inWorkspace = $this->packageRoot() === $workspace . '/plugins/formie-paragraph-field'
+            && is_file($workspace . '/bootstrap.php')
+            && is_file($workspace . '/vendor/autoload.php');
+        $vendorRoot = ($inWorkspace ? $workspace : $this->packageRoot()) . '/vendor';
         self::assertSame(0, $process->getExitCode(), $process->getErrorOutput());
         self::assertSame([
             $vendorRoot . '|tests/Fixtures/Project/run.php --no-progress',

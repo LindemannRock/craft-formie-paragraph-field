@@ -43,7 +43,7 @@ final class ParagraphRenderingTest extends TestCase
             'cssClasses' => 'notice" onmouseover="alert(1)<tag>',
         ]);
 
-        $html = (string)$field->getFrontEndInputHtml(new Form(), null);
+        $html = (string)$field->renderInput(new Form(), null);
 
         self::assertStringContainsString(
             'notice&quot; onmouseover=&quot;alert(1)&lt;tag&gt;',
@@ -57,19 +57,19 @@ final class ParagraphRenderingTest extends TestCase
     {
         [$form, $field] = $this->isolatedFormAndField();
 
-        $preview = $field->getPreviewInputHtml();
+        $preview = $field->defineFormBuilderPreviewSchema();
 
         self::assertSame($field, $form->getFieldByHandle('ownedParagraph'));
-        self::assertStringContainsString('field.settings.paragraphContent', $preview);
-        self::assertStringContainsString('field.settings.textSize', $preview);
-        self::assertStringNotContainsString('<script>alert(1)</script>', $preview);
+        self::assertSame('field.paragraphContent', $preview[2]['value']['$bind']);
+        self::assertSame('field.textSize', $preview[1]['value']['$bind']);
+        self::assertTrue($preview[2]['readOnly']);
     }
 
     public function testIsolatedFrontendConsumerUsesEncodedContent(): void
     {
         [$form, $field] = $this->isolatedFormAndField();
 
-        $html = (string)$field->getFrontEndInputHtml($form, null);
+        $html = (string)$field->renderInput($form, null);
 
         $this->assertEncodedParagraph($html);
         self::assertStringContainsString('class="fui-paragraph text-brand block text-base"', $html);
@@ -81,7 +81,7 @@ final class ParagraphRenderingTest extends TestCase
         $submission = new Submission();
         $submission->setForm($form);
 
-        $html = (string)$field->getCpInputHtml(null, $submission);
+        $html = (string)$field->getSubmissionHtml(null, $submission);
 
         $this->assertEncodedParagraph($html);
         self::assertStringContainsString('fui-paragraph-display', $html);
@@ -93,7 +93,7 @@ final class ParagraphRenderingTest extends TestCase
         $submission = new Submission();
         $submission->setForm($form);
 
-        $html = $field->getEmailHtml($submission, new Notification(), null);
+        $html = $field->getReferenceBlockHtml($submission, new Notification(), null);
 
         self::assertIsString($html);
         $this->assertEncodedParagraph($html);
@@ -118,7 +118,7 @@ final class ParagraphRenderingTest extends TestCase
                     'label' => 'Owned paragraph',
                     'paragraphContent' => "<script>alert(1)</script>\nSecond & final",
                     'textSize' => 'textBase',
-                    'includeInEmail' => true,
+                    'includeInEmailFieldSummaries' => true,
                 ]],
             ]],
         ]]);

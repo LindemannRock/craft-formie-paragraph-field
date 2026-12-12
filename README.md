@@ -3,9 +3,9 @@
 # Formie Paragraph Field for Craft CMS
 
 [![Latest Version](https://img.shields.io/packagist/v/lindemannrock/craft-formie-paragraph-field.svg)](https://packagist.org/packages/lindemannrock/craft-formie-paragraph-field)
-[![Craft CMS](https://img.shields.io/badge/Craft%20CMS-5.11+-orange.svg)](https://craftcms.com/)
-[![Formie](https://img.shields.io/badge/Formie-3.0+-purple.svg)](https://verbb.io/craft-plugins/formie)
-[![Plugin Base](https://img.shields.io/badge/Plugin%20Base-5.39.0%2B-4c6ef5.svg)](https://github.com/LindemannRock/craft-plugin-base)
+[![Craft CMS](https://img.shields.io/badge/Craft%20CMS-5.12.6+-orange.svg)](https://craftcms.com/)
+[![Formie](https://img.shields.io/badge/Formie-4.4+-purple.svg)](https://verbb.io/craft-plugins/formie)
+[![Plugin Base](https://img.shields.io/badge/Plugin%20Base-5.41.1%2B-4c6ef5.svg)](https://github.com/LindemannRock/craft-plugin-base)
 [![PHP](https://img.shields.io/badge/PHP-8.2+-blue.svg)](https://php.net/)
 [![License](https://img.shields.io/packagist/l/lindemannrock/craft-formie-paragraph-field.svg)](LICENSE.md)
 
@@ -13,11 +13,11 @@ A Craft CMS plugin that adds a display-only **Paragraph** field type to Verbb's 
 
 ## License
 
-This is a commercial plugin licensed under the [Craft License](https://craftcms.github.io/license/). It will be available on the [Craft Plugin Store](https://plugins.craftcms.com) soon. See [LICENSE.md](LICENSE.md) for details.
+This is a commercial plugin licensed under the [Craft License](https://craftcms.github.io/license/). See [LICENSE.md](LICENSE.md) for details.
 
 ## ⚠️ Pre-Release
 
-This plugin is in active development and not yet available on the Craft Plugin Store. Features and APIs may change before the initial public release.
+This Formie 4 compatibility build is for existing client installations. Upgrade Paragraph Field together with Formie. You can then replace paragraphs manually with Formie’s native Rich Text field and check their display conditions before removing the plugin.
 
 ## Features
 
@@ -31,10 +31,10 @@ This plugin is in active development and not yet available on the Craft Plugin S
 
 ## Requirements
 
-- Craft CMS 5.11 or greater
+- Craft CMS 5.12.6 or greater
 - PHP 8.2 or greater
-- Formie 3.0 or greater
-- [LindemannRock Plugin Base](https://github.com/LindemannRock/craft-plugin-base) 5.39.0+ (required by Composer)
+- Formie 4.4 or later in the 4.x series
+- [LindemannRock Plugin Base](https://github.com/LindemannRock/craft-plugin-base) 5.41.1+ (required by Composer)
 
 ## Installation
 

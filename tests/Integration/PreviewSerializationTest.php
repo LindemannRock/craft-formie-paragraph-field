@@ -16,14 +16,14 @@ use lindemannrock\formieparagraphfield\tests\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
- * Protects JavaScript literals across Formie's preview delimiter rewrite.
+ * Verifies that custom size labels and keys remain plain builder data.
  *
  * @since 3.6.0
  */
 final class PreviewSerializationTest extends TestCase
 {
     #[DataProvider('customOptionProvider')]
-    public function testCustomOptionSurvivesFormieDelimiterRewrite(string $key, string $label): void
+    public function testBuilderReceivesCustomSizeAsPlainData(string $key, string $label): void
     {
         $settings = FormieParagraphField::$plugin->getSettings();
         $original = $settings->customTextSizes;
@@ -36,17 +36,9 @@ final class PreviewSerializationTest extends TestCase
                 ],
             ];
 
-            $preview = (new Paragraph(['textSize' => $key]))->getPreviewInputHtml();
-            $rewritten = str_replace(['${', '}'], ['{{', '}}'], $preview);
-            $encodedKey = self::delimiterNeutralJson($key);
-            $encodedLabel = self::delimiterNeutralJson($label);
-
-            self::assertStringContainsString("field.settings.textSize === {$encodedKey}", $preview);
-            self::assertStringContainsString("? {$encodedLabel} : {$encodedLabel}", $preview);
-            self::assertStringContainsString("field.settings.textSize === {$encodedKey}", $rewritten);
-            self::assertStringContainsString("? {$encodedLabel} : {$encodedLabel}", $rewritten);
-            self::assertSame($key, json_decode($encodedKey, true, flags: JSON_THROW_ON_ERROR));
-            self::assertSame($label, json_decode($encodedLabel, true, flags: JSON_THROW_ON_ERROR));
+            $preview = (new Paragraph(['textSize' => $key]))->defineFormBuilderPreviewSchema();
+            self::assertContains(['label' => $label, 'value' => $key], $preview[1]['options']);
+            self::assertSame($key, $preview[1]['value']['fallback']);
         } finally {
             $settings->customTextSizes = $original;
         }
@@ -60,14 +52,5 @@ final class PreviewSerializationTest extends TestCase
             'quotes and slash' => ['quote"slash\\', 'Quote " and reverse \\'],
             'unicode and html-like text' => ['size-日本語', '日本語 </div><img src=x onerror=alert(1)>'],
         ];
-    }
-
-    private static function delimiterNeutralJson(string $value): string
-    {
-        return str_replace(
-            ['$', '{', '}'],
-            ['\\u0024', '\\u007B', '\\u007D'],
-            json_encode($value, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE),
-        );
     }
 }

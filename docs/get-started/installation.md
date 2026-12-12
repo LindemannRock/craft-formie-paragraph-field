@@ -1,7 +1,7 @@
 # Installation & Setup
 
 > [!NOTE]
-> Formie Paragraph Field is in active development and not yet available on the Craft Plugin Store. Install via Composer for now.
+> For an existing installation, use the supplied Formie 4 build in the same Composer update as Formie. Keep the plugin enabled until you have replaced every Paragraph and verified its rules and wording on each site.
 
 > [!IMPORTANT]
 > Formie Paragraph Field needs [Formie](https://verbb.io/craft-plugins/formie) installed and enabled. Composer pulls it in automatically; install it in the Control Panel under **Settings → Plugins**. The Paragraph field type only appears in Formie's field list once Formie is enabled.

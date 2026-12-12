@@ -30,9 +30,9 @@
 	},
 	"require": {
 		"php": "^8.2",
-		"craftcms/cms": "^5.11",
-		"verbb/formie": "^3.0.0",
-		"lindemannrock/craft-plugin-base": "^5.39.0"
+		"craftcms/cms": "^5.12.6",
+		"verbb/formie": "^4.4.0",
+		"lindemannrock/craft-plugin-base": "^5.41.1"
 	},
 	"require-dev": {
 		"craftcms/ecs": "dev-main",
@@ -76,6 +76,9 @@
 		}
 	},
 	"extra": {
+		"branch-alias": {
+			"dev-main": "4.x-dev"
+		},
 		"name": "Formie Paragraph Field",
 		"handle": "formie-paragraph-field",
 		"developer": "LindemannRock",

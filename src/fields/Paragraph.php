@@ -11,7 +11,6 @@ namespace lindemannrock\formieparagraphfield\fields;
 use Craft;
 use craft\base\ElementInterface;
 use craft\helpers\Html;
-use craft\helpers\Json;
 use craft\helpers\Template;
 use GraphQL\Type\Definition\Type;
 
@@ -20,8 +19,6 @@ use Twig\Markup;
 use verbb\formie\base\CosmeticField;
 use verbb\formie\elements\Form;
 use verbb\formie\helpers\SchemaHelper;
-
-use verbb\formie\models\HtmlTag;
 
 /**
  * Paragraph Field
@@ -103,39 +100,41 @@ class Paragraph extends CosmeticField
         return $options;
     }
 
-    public function getPreviewInputHtml(): string
+    public function defineFormBuilderPreviewSchema(): array
     {
-        // Get the size label from the options (supports custom sizes)
-        $sizeOptions = $this->getTextSizeOptions();
-        $sizeMap = [];
-
-        foreach ($sizeOptions as $option) {
-            $sizeMap[$option['value']] = $option['label'];
-        }
-
-        // Create JavaScript cases for each size
-        $jsCases = [];
-        foreach ($sizeMap as $value => $label) {
-            $jsCases[] = 'field.settings.textSize === ' . self::encodePreviewLiteral($value) . ' ? ' . self::encodePreviewLiteral($label);
-        }
-
-        // Use first available option as fallback instead of hardcoded 'Base'
-        $firstOption = !empty($sizeOptions) ? $sizeOptions[0]['label'] : 'Base';
-        $jsCondition = implode(' : ', $jsCases) . ' : ' . self::encodePreviewLiteral($firstOption);
-
-        $sizeLabel = Html::encode(Craft::t('formie-paragraph-field', 'Size:'));
-        $placeholder = Html::encode(Craft::t('formie-paragraph-field', 'Paragraph content will appear here'));
-
-        return '<div class="fui-field-input fui-field-paragraph">
-            <div style="font-size: 10px; color: #999; margin-bottom: 4px;">
-                ' . $sizeLabel . ' ${ ' . $jsCondition . ' }
-            </div>
-            <p v-if="field.settings.paragraphContent" style="color: #666; font-size: 14px; margin: 0; white-space: pre-wrap;">${ field.settings.paragraphContent }</p>
-            <p v-else style="color: #999; font-size: 14px; margin: 0;">' . $placeholder . '</p>
-        </div>';
+        return [
+            SchemaHelper::previewMessage(Craft::t('formie-paragraph-field', 'Size:')),
+            SchemaHelper::previewSelect([
+                'options' => $this->getTextSizeOptions(),
+                'value' => SchemaHelper::previewBind('field.textSize', $this->textSize),
+                'showPlaceholderOption' => false,
+            ]),
+            SchemaHelper::previewTextarea([
+                'value' => SchemaHelper::previewBind('field.paragraphContent', ''),
+                'placeholder' => Craft::t('formie-paragraph-field', 'Paragraph content will appear here'),
+            ]),
+        ];
     }
 
-    public function getFrontEndInputHtml(Form $form, mixed $value, array $renderOptions = []): Markup
+    protected function defineClientRenderedType(): string
+    {
+        return 'content';
+    }
+
+    protected function defineClientRenderedInput(): array
+    {
+        return array_merge(parent::defineClientRenderedInput(), [
+            'contentHtml' => $this->renderParagraph(),
+            'labelHidden' => true,
+        ]);
+    }
+
+    public function renderInput(Form $form, mixed $value): Markup
+    {
+        return Template::raw($this->renderParagraph());
+    }
+
+    private function renderParagraph(): string
     {
         // Get the paragraph content and render it through Twig to support translations
         $content = $this->getRenderedParagraphContent();
@@ -161,7 +160,7 @@ class Paragraph extends CosmeticField
         // Return the paragraph with proper classes
         $html = '<p class="' . Html::encode(implode(' ', $classes)) . '">' . $content . '</p>';
 
-        return Template::raw($html);
+        return $html;
     }
 
     public function getRenderedParagraphContent(): string
@@ -195,22 +194,22 @@ class Paragraph extends CosmeticField
     /**
      * @inheritdoc
      */
-    public static function getEmailTemplatePath(): string
+    public static function getReferenceBlockTemplatePath(): string
     {
         return 'formie-paragraph-field/fields/paragraph/email';
     }
 
 
-    public function defineGeneralSchema(): array
+    public function defineFormBuilderGeneralSchema(): array
     {
         return [
             SchemaHelper::labelField([
                 'label' => Craft::t('formie', 'Name'),
-                'help' => Craft::t('formie', 'The name for this field displayed in the form builder.'),
+                'instructions' => Craft::t('formie', 'The name for this field displayed in the form builder.'),
             ]),
             SchemaHelper::textareaField([
                 'label' => Craft::t('formie-paragraph-field', 'Paragraph Content'),
-                'help' => Craft::t('formie-paragraph-field', 'The content to be displayed. Line breaks will be converted to <br> tags.'),
+                'instructions' => Craft::t('formie-paragraph-field', 'The content to be displayed. Line breaks will be converted to <br> tags.'),
                 'name' => 'paragraphContent',
                 'validation' => 'required',
                 'required' => true,
@@ -218,15 +217,15 @@ class Paragraph extends CosmeticField
             ]),
             SchemaHelper::selectField([
                 'label' => Craft::t('formie-paragraph-field', 'Text Size'),
-                'help' => Craft::t('formie-paragraph-field', 'Choose the size for the paragraph text.'),
+                'instructions' => Craft::t('formie-paragraph-field', 'Choose the size for the paragraph text.'),
                 'name' => 'textSize',
                 'options' => $this->getTextSizeOptions(),
             ]),
-            SchemaHelper::includeInEmailField(),
+            SchemaHelper::includeInEmailFieldSummariesField(),
         ];
     }
 
-    public function defineAdvancedSchema(): array
+    public function defineFormBuilderAdvancedSchema(): array
     {
         return [
             SchemaHelper::handleField(),
@@ -235,7 +234,7 @@ class Paragraph extends CosmeticField
         ];
     }
 
-    public function defineConditionsSchema(): array
+    public function defineFormBuilderConditionsSchema(): array
     {
         return [
             SchemaHelper::enableConditionsField(),
@@ -243,27 +242,7 @@ class Paragraph extends CosmeticField
         ];
     }
 
-    public function defineHtmlTag(string $key, array $context = []): ?HtmlTag
-    {
-        if ($key === 'fieldParagraph') {
-            $plugin = FormieParagraphField::$plugin;
-            $textSizeClass = $plugin !== null
-                ? $plugin->getSettings()->getTextSizeClasses($this->textSize)
-                : 'text-base';
-
-            return new HtmlTag('p', [
-                'class' => $textSizeClass,
-            ]);
-        }
-
-        return parent::defineHtmlTag($key, $context);
-    }
-
-
-    // Protected Methods
-    // =========================================================================
-
-    protected function cpInputHtml(mixed $value, ?ElementInterface $element, bool $inline): string
+    protected function defineSubmissionHtml(mixed $value, ?ElementInterface $element, bool $inline): string
     {
         // Paragraph is a cosmetic field - just show the content in the submission view
         $content = $this->getRenderedParagraphContent();
@@ -274,17 +253,5 @@ class Paragraph extends CosmeticField
                '<small style="display: block; color: #999; margin-bottom: 5px;">' . $label . '</small>' .
                $content .
                '</div>';
-    }
-
-    /**
-     * Encode a JavaScript string literal that survives Formie's preview delimiter rewrite.
-     */
-    private static function encodePreviewLiteral(string $value): string
-    {
-        return str_replace(
-            ['$', '{', '}'],
-            ['\\u0024', '\\u007B', '\\u007D'],
-            Json::encode($value),
-        );
     }
 }

@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+php craft exec '
+use lindemannrock\formieparagraphfield\fields\Paragraph;
+use verbb\formie\elements\Form;
+
+$plugins = Craft::$app->getPlugins();
+foreach (["formie", "formie-paragraph-field"] as $handle) {
+    if (!$plugins->isPluginEnabled($handle)) {
+        throw new RuntimeException("Expected enabled plugin: {$handle}");
+    }
+}
+
+$field = new Paragraph(["paragraphContent" => "First <example>\nSecond"]);
+$html = (string)$field->renderInput(new Form(), null);
+if (!str_contains($html, "First &lt;example&gt;<br") || !str_contains($html, "\nSecond</p>")) {
+    throw new RuntimeException("Paragraph rendering did not preserve escaped text and the line break.");
+}
+echo "Paragraph Field render passed.\n";
+'
