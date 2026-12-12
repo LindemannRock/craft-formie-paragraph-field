@@ -1,6 +1,6 @@
 # Changelog
 
-## [4.0.0](https://github.com/LindemannRock/craft-formie-paragraph-field/compare/v3.6.0...v4.0.0) (2026-12-12)
+## [4.0.0](https://github.com/LindemannRock/craft-formie-paragraph-field/compare/v3.6.0...v4.0.0) - 2026-12-12
 
 
 ### Added
