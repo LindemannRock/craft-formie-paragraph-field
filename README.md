@@ -3,9 +3,9 @@
 # Formie Paragraph Field for Craft CMS
 
 [![Latest Version](https://img.shields.io/packagist/v/lindemannrock/craft-formie-paragraph-field.svg)](https://packagist.org/packages/lindemannrock/craft-formie-paragraph-field)
-[![Craft CMS](https://img.shields.io/badge/Craft%20CMS-5.12.6+-orange.svg)](https://craftcms.com/)
+[![Craft CMS](https://img.shields.io/badge/Craft%20CMS-5.12.7+-orange.svg)](https://craftcms.com/)
 [![Formie](https://img.shields.io/badge/Formie-4.4+-purple.svg)](https://verbb.io/craft-plugins/formie)
-[![Plugin Base](https://img.shields.io/badge/Plugin%20Base-5.41.1%2B-4c6ef5.svg)](https://github.com/LindemannRock/craft-plugin-base)
+[![Plugin Base](https://img.shields.io/badge/Plugin%20Base-5.43.0%2B-4c6ef5.svg)](https://github.com/LindemannRock/craft-plugin-base)
 [![PHP](https://img.shields.io/badge/PHP-8.2+-blue.svg)](https://php.net/)
 [![License](https://img.shields.io/packagist/l/lindemannrock/craft-formie-paragraph-field.svg)](LICENSE.md)
 
@@ -31,10 +31,10 @@ This Formie 4 compatibility build is for existing client installations. Upgrade 
 
 ## Requirements
 
-- Craft CMS 5.12.6 or greater
+- Craft CMS 5.12.7 or greater
 - PHP 8.2 or greater
 - Formie 4.4 or later in the 4.x series
-- [LindemannRock Plugin Base](https://github.com/LindemannRock/craft-plugin-base) 5.41.1+ (required by Composer)
+- [LindemannRock Plugin Base](https://github.com/LindemannRock/craft-plugin-base) 5.43.0+ (required by Composer)
 
 ## Installation
 
