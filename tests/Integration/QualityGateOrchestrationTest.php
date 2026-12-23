@@ -131,6 +131,7 @@ SH);
             ['/bin/bash', 'scripts/run-tests', '--no-progress'],
             $this->packageRoot(),
             [
+                'BASH_ENV' => false,
                 'PATH' => $bin . ':/usr/bin:/bin',
                 'FORMIE_PARAGRAPH_FIELD_RUNNER_PHP_LOG' => $phpLog,
                 'FORMIE_PARAGRAPH_FIELD_RUNNER_COMPOSER_LOG' => $composerLog,
@@ -202,6 +203,7 @@ SH);
             ['/bin/bash', 'scripts/act-quality-gates'],
             $root,
             [
+                'BASH_ENV' => false,
                 'PATH' => $bin . ':/usr/bin:/bin',
                 'FORMIE_PARAGRAPH_FIELD_ACT_ARGUMENT_LOG' => $argumentLog,
                 'FORMIE_PARAGRAPH_FIELD_ACT_RESOURCE_ROOT' => $resources,
@@ -220,12 +222,13 @@ SH);
         $bin = $root . '/bin';
         mkdir($bin);
         $fakeComposer = $bin . '/composer';
-        file_put_contents($fakeComposer, "#!/bin/sh\nexit 0\n");
+        file_put_contents($fakeComposer, "#!/bin/sh\nprintf '%s' \"\$1\" > \"\$TMPDIR/composer-command\"\n");
         chmod($fakeComposer, 0700);
 
         $audit = $this->runProcess(
             ['bash', 'scripts/composer-audit'],
             [
+                'BASH_ENV' => false,
                 'PATH' => $bin . ':/usr/bin:/bin',
                 'TMPDIR' => $root,
                 'FORMIE_PARAGRAPH_FIELD_COMPOSER_AUDIT_FORCE_TEMP' => '1',
@@ -233,6 +236,7 @@ SH);
             ],
         );
         self::assertSame(79, $audit->getExitCode());
+        self::assertSame('update', file_get_contents($root . '/composer-command'));
         self::assertSame([], glob($root . '/formie-paragraph-field-composer-audit.*') ?: []);
 
         $archive = $this->runProcess(
