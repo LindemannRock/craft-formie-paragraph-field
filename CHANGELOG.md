@@ -1,5 +1,15 @@
 # Changelog
 
+## [4.0.1](https://github.com/LindemannRock/craft-formie-paragraph-field/compare/v4.0.0...v4.0.1) - 2026-12-29
+
+
+### Fixed
+
+* **cp:** display Norwegian Bokmål for Craft accounts ([ab9af4e](https://github.com/LindemannRock/craft-formie-paragraph-field/commit/ab9af4e4117d7721746142cbc9dfb8344141a343))
+* **deps:** require Base 5.44.0 ([bb8a71e](https://github.com/LindemannRock/craft-formie-paragraph-field/commit/bb8a71e46e2c02d2b10d7667c02cc3e1750c9dea))
+* **deps:** require Craft 5.12.7 ([3df59fe](https://github.com/LindemannRock/craft-formie-paragraph-field/commit/3df59feedd5a71bb9ee8abffb233c2ceea2a36a1))
+* **deps:** require Formie 4.7.0 ([32a1622](https://github.com/LindemannRock/craft-formie-paragraph-field/commit/32a16226910af79b030da36a35f60c720cff38a5))
+
 ## [4.0.0](https://github.com/LindemannRock/craft-formie-paragraph-field/compare/v3.6.0...v4.0.0) - 2026-12-12
 
 
